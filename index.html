@@ -3869,7 +3869,8 @@ function wzKeep(u,v){WZ.my={u:u,v:v,e:WZ.ev};wzLS('wz-rsvp',WZ.my)}
 function wzLoad(){if(WZ.ld||!CP_ON||!wzWho()||!wzInv())return;WZ.ld=true;
  fbAuth().then(fbUserReady).then(function(u){if(!u){WZ.ld=false;return}
   var got=function(alt){return function(s){var o=wzNorm(alt,s.val());if(o){WZ.alt=alt;wzKeep(u.uid,o.v);wzPaint();if(tab==='home')render()}return o}};
-  return wzRef(false,u.uid).once('value').then(got(false),function(){WZ.alt=true;return null}).then(function(o){if(o)return;return wzRef(true,u.uid).once('value').then(got(true),function(){})})
+  var den=0;return wzRef(false,u.uid).once('value').then(got(false),function(){WZ.alt=true;den++;return null}).then(function(o){if(o)return o;return wzRef(true,u.uid).once('value').then(got(true),function(){den++;return null})})
+   .then(function(o){if(!o&&den<2&&!WZ.busy&&wzMine()!=null){WZ.my=null;wzLS('wz-rsvp',null);wzPaint();if(tab==='home')render()}})
  }).catch(function(){WZ.ld=false})}
 function wzSet(v){if(WZ.busy||!ACC)return;WZ.busy=true;WZ.msg='';wzPaint();
  fbAuth().then(fbUserReady).then(function(u){if(!u)throw new Error('auth');
@@ -4141,7 +4142,7 @@ if(window.claude&&window.claude.use){
 
 
 
-<meta data-build="a02ccae0e7e5">
-<script>(function(){var B="a02ccae0e7e5";try{if(!/^https?:/.test(location.protocol))return;fetch("build.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=t.match(/^(\w{12})/);if(!m||m[1]===B)return;var k="ti-reloaded-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}return fetch(location.href.split("#")[0],{cache:"reload"}).then(function(){location.reload()})}).catch(function(){})}catch(e){}})();</script>
+<meta data-build="fed2acd56cae">
+<script>(function(){var B="fed2acd56cae";try{if(!/^https?:/.test(location.protocol))return;fetch("build.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=t.match(/^(\w{12})/);if(!m||m[1]===B)return;var k="ti-reloaded-"+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}return fetch(location.href.split("#")[0],{cache:"reload"}).then(function(){location.reload()})}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>

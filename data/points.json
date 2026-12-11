@@ -727,6 +727,14 @@
    "pts": 15,
    "reason": "",
    "date": "2026-12-11"
+  },
+  {
+   "id": "lmxjbwu9ltxp",
+   "patrol": "p1",
+   "cat": "animation",
+   "pts": 5,
+   "reason": "",
+   "date": "2026-12-11"
   }
  ]
 }
